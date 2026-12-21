@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fb">
+  <meta name="description" content="智检学术为论文作者、学生和教师提供 AIGC 检测、降 AIGC、论文降重与会员账单管理服务。">
+  <title>智检学术 · 论文检测与表达辅助</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #12233b;
+      --muted: #65748a;
+      --blue: #2456c5;
+      --line: #e3e9f2;
+      --paper: #ffffff;
+      --canvas: #f5f7fb;
+      --mint: #dff5ed;
+      --shadow: 0 24px 60px rgba(29, 52, 88, .09);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--canvas); }
+    a { color: inherit; }
+    .shell { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar { height: 76px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; color: white; background: linear-gradient(145deg,#3975df,#2149aa); box-shadow: 0 8px 18px #2456c533; }
+    .brand-mark svg { width: 22px; height: 22px; }
+    .brand strong { display: block; font-size: 16px; letter-spacing: -.02em; }
+    .brand small { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; }
+    .nav { display: flex; align-items: center; gap: 24px; color: #516177; font-size: 13px; }
+    .nav a { text-decoration: none; }
+    .nav a:hover { color: var(--blue); }
+    .nav-cta { padding: 10px 15px; border: 1px solid #d4def0; border-radius: 10px; color: var(--blue)!important; background: white; font-weight: 650; }
+    .nav-tool { white-space: nowrap; }
+    .hero { position: relative; overflow: hidden; margin: 30px auto 20px; padding: 58px 62px; border: 1px solid #dfe7f3; border-radius: 28px; background: radial-gradient(ellipse at 94% 8%,#d9e9ff 0,transparent 34%),linear-gradient(115deg,#fff 4%,#f8fbff 67%,#f0f5ff); box-shadow: var(--shadow); }
+    .hero:after { content: ""; position: absolute; width: 330px; height: 330px; right: -100px; bottom: -190px; border: 1px solid #a9c7fb88; border-radius: 50%; box-shadow: 0 0 0 34px #a9c7fb22,0 0 0 68px #a9c7fb15; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 7px 11px; border: 1px solid #d7e3f8; border-radius: 999px; color: #2955a8; background: #fff9; font-size: 11px; font-weight: 700; letter-spacing: .06em; }
+    .eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: #29a77c; box-shadow: 0 0 0 4px #29a77c1c; }
+    h1 { max-width: 670px; margin: 22px 0 14px; font-size: clamp(36px,5vw,58px); line-height: 1.12; letter-spacing: -.055em; }
+    h1 span { color: var(--blue); }
+    .hero-copy { max-width: 600px; margin: 0; color: #596a81; font-size: 15px; line-height: 1.85; }
+    .actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 27px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 43px; padding: 0 17px; border: 1px solid transparent; border-radius: 11px; text-decoration: none; font-size: 13px; font-weight: 700; transition: transform .15s ease, box-shadow .15s ease; }
+    .button:hover { transform: translateY(-1px); }
+    .primary { color: white; background: var(--blue); box-shadow: 0 8px 18px #2456c533; }
+    .secondary { border-color: #d8e1ee; color: #33465f; background: white; }
+    .hero-note { position: absolute; right: 54px; top: 54px; z-index: 1; width: 200px; padding: 18px; border: 1px solid #ffffffc9; border-radius: 16px; background: #ffffffc9; box-shadow: 0 14px 35px #2a4a7815; backdrop-filter: blur(12px); }
+    .hero-note .mini-label { color: #7c8ba0; font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .hero-note strong { display: block; margin-top: 9px; color: #172c49; font-size: 14px; }
+    .hero-note p { margin: 6px 0 0; color: #62748a; font-size: 11px; line-height: 1.65; }
+    .hero-services { width: 245px; }
+    .hero-services .service-line { display: flex; align-items: flex-start; gap: 9px; padding: 10px 0; border-top: 1px solid #e5ebf3; }
+    .hero-services .service-line:first-of-type { margin-top: 7px; }
+    .hero-services .service-dot { width: 7px; height: 7px; margin-top: 4px; flex: 0 0 auto; border-radius: 50%; background: var(--blue); }
+    .hero-services b { display: block; color: #20344f; font-size: 11px; }
+    .hero-services small { display: block; margin-top: 3px; color: #758399; font-size: 10px; line-height: 1.5; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin: 40px 0 16px; }
+    .section-head h2 { margin: 0; font-size: 21px; letter-spacing: -.035em; }
+    .section-head p { margin: 0; color: var(--muted); font-size: 12px; }
+    .features { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+    .feature { min-height: 156px; padding: 20px; border: 1px solid var(--line); border-radius: 17px; background: var(--paper); }
+    .feature-icon { width: 35px; height: 35px; display: grid; place-items: center; border-radius: 11px; color: var(--blue); background: #edf3ff; }
+    .feature-icon svg { width: 18px; height: 18px; }
+    .feature h3 { margin: 14px 0 6px; font-size: 14px; }
+    .feature p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .feature-link { display: inline-block; margin-top: 12px; color: var(--blue); font-size: 11px; font-weight: 700; text-decoration: none; }
+    .feature-link:hover { text-decoration: underline; }
+    .docs { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(260px,.75fr); gap: 14px; align-items: stretch; }
+    .code-card,.info-card { overflow: hidden; border: 1px solid #dfe5ee; border-radius: 17px; background: white; }
+    .code-top { display: flex; align-items: center; justify-content: space-between; padding: 14px 17px; border-bottom: 1px solid #e9edf3; color: #5f7086; font-size: 11px; }
+    .dots { display: flex; gap: 5px; }
+    .dots i { width: 7px; height: 7px; border-radius: 50%; background: #e3a095; }
+    .dots i:nth-child(2) { background: #e8c676; }.dots i:nth-child(3) { background: #75c5a2; }
+    pre { overflow-x: auto; margin: 0; padding: 18px; color: #d9e5fb; background: #11213a; font: 11px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace; }
+    .info-card { padding: 20px; }
+    .info-card h3 { margin: 0 0 15px; font-size: 14px; }
+    .info-row { display: flex; justify-content: space-between; gap: 14px; padding: 11px 0; border-top: 1px solid #eef1f6; font-size: 11px; }
+    .info-row span:first-child { color: #7a899d; }
+    .info-row span:last-child { color: #344861; text-align: right; font-weight: 650; }
+    .notice { display: flex; gap: 11px; margin: 19px 0 36px; padding: 14px 16px; border: 1px solid #f0dfb8; border-radius: 13px; color: #795b1e; background: #fff9e9; font-size: 11px; line-height: 1.7; }
+    .notice svg { width: 16px; height: 16px; flex: 0 0 auto; margin-top: 1px; }
+    footer { display: flex; justify-content: space-between; gap: 16px; padding: 20px 0 27px; border-top: 1px solid var(--line); color: #7d8b9d; font-size: 10px; }
+    @media (max-width:760px) {
+      .shell { width: min(100% - 28px, 600px); }
+      .topbar { height: 66px; }.nav { max-width: 64%; gap: 10px; overflow-x: auto; white-space: nowrap; }.nav a:not(.nav-cta):not(.nav-tool) { display: none; }
+      .hero { margin-top: 16px; padding: 34px 23px 32px; border-radius: 21px; }
+      .hero-note { position: relative; inset: auto; width: auto; margin-top: 24px; }
+      .features { grid-template-columns: 1fr; gap: 10px; }.feature { min-height: 0; }
+      .docs { grid-template-columns: 1fr; }.section-head { align-items: start; flex-direction: column; margin-top: 30px; }
+      footer { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto!important; transition-duration: .01ms!important; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="智检学术会员平台首页">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 18.5V6.8l7 6.1 7-6.1v11.7M5 6.8l7 6.1 7-6.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 18.5v-5.3m8 5.3v-5.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        <span><strong>智检学术</strong><small>论文检测与表达辅助</small></span>
+      </a>
+      <nav class="nav" aria-label="页面导航">
+        <a class="nav-tool" href="/services/aigc-check">AIGC 检测</a>
+        <a class="nav-tool" href="/services/reduce-aigc">降 AIGC</a>
+        <a class="nav-tool" href="/services/paper-rewrite">论文降重</a>
+        <a href="#features">服务功能</a>
+        <a href="#how-it-works">使用流程</a>
+        <a class="nav-cta" href="/portal">会员工作台</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <span class="eyebrow"><i aria-hidden="true"></i> 论文 AIGC 检测 · 表达辅助</span>
+        <h1 id="hero-title">论文修改，<br><span>从看清问题开始</span></h1>
+        <p class="hero-copy">面向论文作者、学生与教师，提供 AIGC 文本特征检测、降 AIGC 表达辅助和论文段落降重。先定位需要复核的内容，再结合自己的研究事实与资料完成修改。</p>
+        <div class="actions">
+          <a class="button primary" href="/services/aigc-check">开始 AIGC 检测 <span aria-hidden="true">&nbsp;→</span></a>
+          <a class="button secondary" href="/portal">会员工作台</a>
+        </div>
+        <aside class="hero-note hero-services" aria-label="平台服务速览">
+          <span class="mini-label">平台服务</span>
+          <div class="service-line"><i class="service-dot" aria-hidden="true"></i><span><b>AIGC 检测</b><small>特征率、分区统计与风险片段</small></span></div>
+          <div class="service-line"><i class="service-dot" aria-hidden="true"></i><span><b>降 AIGC</b><small>轻度、标准和深度表达辅助</small></span></div>
+          <div class="service-line"><i class="service-dot" aria-hidden="true"></i><span><b>论文降重</b><small>段落改写与前后内容对照</small></span></div>
+        </aside>
+      </section>
+
+      <section id="features" aria-labelledby="features-title">
+        <div class="section-head">
+          <div><h2 id="features-title">围绕论文处理流程提供服务</h2><p style="margin-top:6px">先了解文本特征，再决定修改方向并核对研究内容。</p></div>
+          <p>MEMBER SERVICES</p>
+        </div>
+        <div class="features">
+          <article class="feature">
+            <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8.5 14.5 14 9m-7.5 9H5a3 3 0 0 1 0-6h3m8-6h3a3 3 0 0 1 0 6h-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+            <h3>AIGC 检测报告</h3>
+            <p>提交论文正文，查看整体 AI 特征率、分区统计和需要复核的风险片段。检测结果是辅助分析，不是学术不端结论。</p>
+            <a class="feature-link" href="/services/aigc-check">免登录查看工具，登录后提交 →</a>
+          </article>
+          <article class="feature">
+            <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19h16M6.5 16V9m5 7V5m5 11v-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+            <h3>降 AIGC 表达辅助</h3>
+            <p>选择轻度、标准或深度改写强度，针对正文表达提供调整结果。提交前后请核对事实、数据、术语和引用。</p>
+            <a class="feature-link" href="/services/reduce-aigc">免登录查看工具，登录后使用 →</a>
+          </article>
+          <article class="feature">
+            <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5 19 6v5.5c0 4.3-2.8 7.5-7 9-4.2-1.5-7-4.7-7-9V6l7-2.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>论文段落降重</h3>
+            <p>对论文正文提供段落表达改写，并可查看原文与改写结果。改写辅助不替代文献库查重，提交后需自行复核引用和论证。</p>
+            <a class="feature-link" href="/services/paper-rewrite">免登录查看工具，登录后提交 →</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="how-it-works" aria-labelledby="how-title">
+        <div class="section-head"><div><h2 id="how-title">三步完成论文服务</h2><p style="margin-top:6px">面向个人终端用户的网页使用流程。</p></div></div>
+        <div class="docs">
+          <div class="info-card">
+            <h3>使用流程</h3>
+            <div class="info-row"><span>01 · 创建账户</span><span>登录会员工作台并查看余额</span></div>
+            <div class="info-row"><span>02 · 选择服务</span><span>AIGC 检测 / 降 AIGC / 论文降重</span></div>
+            <div class="info-row"><span>03 · 查看并复核</span><span>阅读结果、费用和任务记录</span></div>
+          </div>
+          <aside class="info-card">
+            <h3>账户与权益</h3>
+            <p>会员中心还提供订单、余额流水、支付宝/微信充值、邀请奖励、每日签到和余额卡兑换。积分为营销奖励，不抵扣服务费用。</p>
+            <a class="button secondary" href="/portal">进入会员工作台</a>
+          </aside>
+        </div>
+      </section>
+
+      <div class="notice" role="note">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 8v5m0 3.5v.1M10.2 4.8 2.9 18a1.5 1.5 0 0 0 1.3 2.2h15.6a1.5 1.5 0 0 0 1.3-2.2L13.8 4.8a2.1 2.1 0 0 0-3.6 0Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span><strong>服务说明：</strong>这是智检学术自研的知网风格 AIGC 检测接入服务，不是中国知网官方 API，也不代表知网官方检测结果。检测结果仅供文本复核参考。</span>
+      </div>
+    </main>
+
+    <footer><span>© 智检学术 · 会员服务门户</span><span>ThinkPHP 8 Gateway · HTTPS API</span></footer>
+  </div>
+</body>
+</html>

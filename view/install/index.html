@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4f6fb">
+<title>首次安装 · 智检学术</title>
+<style>
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;color:#17263d;background:#f4f6fb;--blue:#2858bd;--line:#e2e8f1;--muted:#718096}*{box-sizing:border-box}body{margin:0}.wrap{width:min(900px,calc(100% - 28px));margin:38px auto}.brand{display:flex;align-items:center;gap:11px;margin-bottom:22px}.mark{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#3975df,#2149aa);color:white;font-weight:800}.brand strong,.brand small{display:block}.brand small{margin-top:3px;color:var(--muted);font-size:11px}.hero,.panel{padding:24px;border:1px solid var(--line);border-radius:17px;background:#fff;box-shadow:0 18px 50px #1b36530d}.hero{margin-bottom:14px;background:linear-gradient(110deg,#fff,#f2f7ff)}h1{margin:0 0 8px;font-size:25px;letter-spacing:-.04em}.hero p,.panel>p{margin:0;color:var(--muted);font-size:12px;line-height:1.75}.steps{display:flex;gap:8px;margin-top:16px}.step{padding:7px 10px;border-radius:99px;color:#52647b;background:#f3f6fb;font-size:10px;font-weight:700}.panel h2{margin:0 0 5px;font-size:15px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.field{display:grid;gap:6px;margin:13px 0}.field label{font-size:11px;font-weight:700;color:#536177}.field input{width:100%;height:40px;padding:0 11px;border:1px solid #d8e0eb;border-radius:9px;outline:none}.field input:focus{border-color:#6b91df;box-shadow:0 0 0 3px #2d63c418}.section-title{grid-column:1/-1;margin:17px 0 0;padding-top:13px;border-top:1px solid #edf0f5;color:#42556e;font-size:11px;font-weight:800}.note{margin:12px 0;padding:11px 13px;border:1px solid #f1dfba;border-radius:10px;background:#fff9eb;color:#755a27;font-size:11px;line-height:1.7}.status{min-height:19px;margin:10px 0;color:#52647b;font-size:11px}.status.error{color:#a43d3d}.status.ok{color:#16714e}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}.button{height:40px;padding:0 15px;border:1px solid #dce3ee;border-radius:9px;background:#fff;color:#334762;font-size:12px;font-weight:700}.button.primary{border-color:var(--blue);background:var(--blue);color:white}.button:disabled{opacity:.55;cursor:not-allowed}.footer{margin:16px 0;text-align:center;color:#8793a4;font-size:10px}@media(max-width:640px){.wrap{margin:17px auto}.hero,.panel{padding:18px}.grid{grid-template-columns:1fr}.section-title{grid-column:1}h1{font-size:22px}.steps{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="brand"><span class="mark">智</span><span><strong>智检学术安装向导</strong><small>首次访问 · 初始化 ThinkPHP 会员平台</small></span></div>
+  <section class="hero"><h1>欢迎安装智检学术</h1><p>填写 MySQL 与 Admin 配置。连接测试通过后，系统会自动创建空数据库（如账号有权限）、导入完整初始化结构并写入默认服务价格、充值套餐和管理账号。安装器不会清理或覆盖已有数据。</p><div class="steps"><span class="step">01 · 数据库连接</span><span class="step">02 · 初始化结构</span><span class="step">03 · 创建 Admin</span></div></section>
+  <section class="panel">
+    <h2>数据库与管理员配置</h2><p>数据库目标必须为空。请使用有权限创建数据库/表的 MySQL 账号；若无建库权限，请提前创建一个空库并填写库名。</p>
+    <form id="install-form" autocomplete="off">
+      <input type="hidden" name="nonce" value="{$INSTALL_NONCE}">
+      <div class="grid">
+        <div class="section-title">MySQL 连接</div>
+        <div class="field"><label for="db-host">主机</label><input id="db-host" name="db_host" value="127.0.0.1" required maxlength="253" autocomplete="off"></div>
+        <div class="field"><label for="db-port">端口</label><input id="db-port" name="db_port" type="number" value="3306" min="1" max="65535" required></div>
+        <div class="field"><label for="db-name">数据库名</label><input id="db-name" name="db_name" value="cnki_aigc_openapi" required maxlength="64" pattern="[A-Za-z0-9_]+"></div>
+        <div class="field"><label for="db-user">数据库用户名</label><input id="db-user" name="db_user" required maxlength="128" autocomplete="username"></div>
+        <div class="field"><label for="db-password">数据库密码</label><input id="db-password" name="db_password" type="password" maxlength="512" autocomplete="new-password"></div>
+        <div class="section-title">Admin 初始账号</div>
+        <div class="field"><label for="admin-user">管理员用户名</label><input id="admin-user" name="admin_username" required minlength="3" maxlength="64" pattern="[A-Za-z0-9_.@-]+" autocomplete="username"></div>
+        <div class="field"><label for="admin-password">管理员密码（至少 14 位）</label><input id="admin-password" name="admin_password" type="password" required minlength="14" maxlength="256" autocomplete="new-password"></div>
+        <div class="field"><label for="admin-password-confirm">确认管理员密码</label><input id="admin-password-confirm" name="admin_password_confirm" type="password" required minlength="14" maxlength="256" autocomplete="new-password"></div>
+      </div>
+      <div class="note">安装过程中会在项目根目录写入被 Git 忽略的 `.env` 配置，并生成独立的支付凭据加密密钥。请确保 Web 进程仅对必要目录有写权限。安装完成后安装入口将关闭。</div>
+      <div id="status" class="status" aria-live="polite"></div>
+      <div class="actions"><button class="button" id="test-button" type="button">测试 MySQL 连接</button><button class="button primary" id="install-button" type="submit" disabled>连接测试后开始安装</button></div>
+    </form>
+  </section>
+  <footer class="footer">建议通过 HTTPS 完成安装；不要在工单、截图或聊天中分享数据库密码。</footer>
+</main>
+<script>
+(()=>{
+ const form=document.getElementById('install-form'),status=document.getElementById('status'),test=document.getElementById('test-button'),install=document.getElementById('install-button');let connectionOk=false;
+ const data=()=>Object.fromEntries(new FormData(form).entries());
+ const show=(message,kind='')=>{status.textContent=message;status.className='status'+(kind?' '+kind:'');};
+ form.querySelectorAll('input').forEach(input=>input.addEventListener('input',()=>{if(input.name!=='admin_password_confirm'){connectionOk=false;install.disabled=true;install.textContent='连接测试后开始安装';}}));
+ const call=async(path)=>{const response=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data()),credentials:'same-origin'});let json;try{json=await response.json();}catch{throw new Error('服务器返回内容无法解析。');}if(!response.ok||json.code>=400)throw new Error(json.message||'请求失败');return json;};
+ test.onclick=async()=>{if(form.elements.admin_password.value!==form.elements.admin_password_confirm.value){show('两次输入的 Admin 密码不一致。','error');return;}test.disabled=true;install.disabled=true;show('正在测试 MySQL 连接…');try{const result=await call('/install/test-connection');connectionOk=true;install.disabled=false;install.textContent='导入数据库并创建 Admin';show(result.message||'连接测试成功。','ok');}catch(error){connectionOk=false;show(error.message,'error');}finally{test.disabled=false;}};
+ form.onsubmit=async event=>{event.preventDefault();if(!connectionOk){show('请先成功测试 MySQL 连接。','error');return;}if(form.elements.admin_password.value!==form.elements.admin_password_confirm.value){show('两次输入的 Admin 密码不一致。','error');return;}if(!confirm('即将初始化所选数据库。已有任何表的数据库会被拒绝，不会被清空。是否继续？'))return;install.disabled=true;test.disabled=true;show('正在导入初始化结构并创建 Admin，请勿关闭页面…');try{await call('/install/complete');show('安装完成，正在打开 Admin 登录页…','ok');location.assign('/admin');}catch(error){show(error.message,'error');install.disabled=false;test.disabled=false;}};
+})();
+</script>
+</body>
+</html>
