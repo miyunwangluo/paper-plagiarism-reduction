@@ -11,6 +11,12 @@ final class InstallService
 {
     private const SCHEMA_VERSION = 1;
 
+    public static function hasInstallLock(): bool
+    {
+        $path = app()->getRootPath() . 'runtime/install.lock';
+        return is_file($path) && !is_link($path);
+    }
+
     public static function isInstalled(): bool
     {
         $root = app()->getRootPath();

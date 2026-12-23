@@ -17,6 +17,15 @@ final class InstallGate
         $installerRequest = ($path === 'install' && $method === 'GET')
             || (in_array($path, ['install/test-connection', 'install/complete'], true) && $method === 'POST');
 
+        if (InstallService::hasInstallLock()) {
+            if ($path === 'install' && $method === 'GET') {
+                return $next($request);
+            }
+            if (str_starts_with($path, 'install/')) {
+                return json(['code' => 423, 'message' => '安装锁仍存在，请删除 runtime/install.lock 后刷新安装页面。', 'data' => null], 423);
+            }
+        }
+
         if (InstallService::isInstalled()) {
             if ($path === 'install' || str_starts_with($path, 'install/')) {
                 return response('Not Found', 404);

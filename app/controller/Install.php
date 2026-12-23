@@ -13,6 +13,14 @@ final class Install extends BaseController
 {
     public function index(): Response
     {
+        if (InstallService::hasInstallLock()) {
+            $path = app()->getRootPath() . 'view/install/locked.html';
+            $html = file_get_contents($path);
+            if ($html === false) {
+                return response('安装锁仍存在，请删除 runtime/install.lock 后刷新。', 423);
+            }
+            return response($html, 423, ['Content-Type' => 'text/html; charset=utf-8', 'Cache-Control' => 'no-store']);
+        }
         if (InstallService::isInstalled()) {
             return response('Not Found', 404);
         }
