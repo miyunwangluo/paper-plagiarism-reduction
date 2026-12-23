@@ -14,10 +14,6 @@ final class InstallService
     public static function isInstalled(): bool
     {
         $root = app()->getRootPath();
-        $lock = $root . 'runtime/install.lock';
-        if (is_file($lock) && !is_link($lock)) {
-            return true;
-        }
 
         $config = self::environmentConfig();
         if ($config['database'] === '') {
