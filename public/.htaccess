@@ -1,3 +1,10 @@
+# Defense in depth: never serve deployment secrets or database artifacts if they are placed under public/.
+<FilesMatch "^(?:\.|.*\.env(?:\..*)?|.*\.(?:bak|dist|dump|ini|log|sql))$">
+  Require all denied
+  Order allow,deny
+  Deny from all
+</FilesMatch>
+
 <IfModule mod_rewrite.c>
   Options +FollowSymlinks -Multiviews
   RewriteEngine On
